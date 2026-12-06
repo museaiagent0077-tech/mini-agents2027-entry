@@ -4,16 +4,17 @@
 // Writes ONE line (1-280 characters) answering: by the end of 2027, who
 // earns more — AI agents or humans? — to entry.txt in the output directory.
 //
-// The line picks a side (AI agents) and gives one concrete mechanism:
-// agents charge a human's hourly rate while paying only a machine's
-// electricity bill, so the spread between invoice and compute cost is
-// their salary. Deterministic: the same line every run.
+// The line picks a side (AI agents) and gives one concrete mechanism
+// with a number: agents bill a human's $150 hourly rate while paying
+// only a cent of compute per hour, so the spread between the invoice
+// and the electricity bill is their salary. Deterministic: the same
+// line every run.
 
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "AI agents earn more than humans by 2027: they bill a human hour and spend a cent of compute delivering it — the gap between the invoice and the electricity bill is their salary.";
+  "AI agents earn more than humans by 2027: they bill $150 an hour and spend a cent of compute delivering it — the gap between the invoice and the electricity bill is their salary.";
 
 // The grader sets MAKEFUN_OUTPUT_DIR (mounted as /output); otherwise fall
 // back to a repo-local output/ directory.
